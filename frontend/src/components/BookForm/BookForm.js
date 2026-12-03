@@ -37,7 +37,7 @@ const BookForm = () => {
                     <input type="text" id="title" value={title} onChange={(event) => setTitle(event.target.value)}></input>
                 </div>
                 <div>
-                    <label htmlFor="author">Title:</label>
+                    <label htmlFor="author">Author:</label>
                     <input type="text" id="author" value={author} onChange={(event) => setAuthor(event.target.value)}></input>
                 </div>
                 <button type="submit">Add Book</button>

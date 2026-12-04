@@ -5,6 +5,19 @@ import createBookWithId from "../../utils/createBookWithId";
 
 const initialState = [];
 
+export const fetchBook = createAsyncThunk(
+  "books/fetchBook",
+  async (url, thunkAPI) => {
+    try {
+      const res = await axios.get(url);
+      return res.data;
+    } catch (error) {
+      thunkAPI.dispatch(setError(error.message));
+      throw error;
+    }
+  },
+);
+
 const booksSlice = createSlice({
   name: "books",
   initialState,
@@ -31,18 +44,6 @@ const booksSlice = createSlice({
     },
   },
 });
-export const fetchBook = createAsyncThunk(
-  "books/fetchBook",
-  async (url, thunkAPI) => {
-    try {
-      const res = await axios.get(url);
-      return res.data;
-    } catch (error) {
-      thunkAPI.dispatch(setError(error.message));
-      throw error;
-    }
-  },
-);
 
 export const selectBooks = (state) => state.books;
 
